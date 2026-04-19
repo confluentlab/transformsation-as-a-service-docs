@@ -1,0 +1,192 @@
+﻿{
+  "resourceType": "Bundle",
+  "type": "collection",
+  "id": "claims-test-bundle-001",
+  "timestamp": "2026-04-19T00:00:00Z",
+  "entry": [
+    {
+      "fullUrl": "urn:uuid:patient-0001",
+      "resource": {
+        "resourceType": "Patient",
+        "id": "patient-0001",
+        "identifier": [
+          {
+            "system": "http://example.org/mrn",
+            "value": "MRN-0001"
+          },
+          {
+            "system": "http://example.org/member-id",
+            "value": "MEM-0001"
+          }
+        ],
+        "name": [
+          {
+            "family": "Sample",
+            "given": [
+              "Patient"
+            ]
+          }
+        ],
+        "gender": "unknown"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:coverage-0001",
+      "resource": {
+        "resourceType": "Coverage",
+        "id": "coverage-0001",
+        "status": "active",
+        "subscriberId": "SUB-0001",
+        "payor": [
+          {
+            "display": "Example Health Plan"
+          }
+        ],
+        "class": [
+          {
+            "type": {
+              "coding": [
+                {
+                  "code": "group"
+                }
+              ]
+            },
+            "value": "GROUP-A"
+          },
+          {
+            "type": {
+              "coding": [
+                {
+                  "code": "plan"
+                }
+              ]
+            },
+            "value": "PLAN-STD"
+          }
+        ]
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:claim-0001",
+      "resource": {
+        "resourceType": "Claim",
+        "id": "claim-0001",
+        "status": "active",
+        "use": "claim",
+        "patient": {
+          "reference": "Patient/patient-0001"
+        },
+        "insurance": [
+          {
+            "sequence": 1,
+            "focal": true,
+            "coverage": {
+              "reference": "Coverage/coverage-0001"
+            }
+          }
+        ],
+        "diagnosis": [
+          {
+            "sequence": 1,
+            "diagnosisCodeableConcept": {
+              "coding": [
+                {
+                  "system": "http://hl7.org/fhir/sid/icd-10-cm",
+                  "code": "E11.9"
+                }
+              ]
+            }
+          },
+          {
+            "sequence": 2,
+            "diagnosisCodeableConcept": {
+              "coding": [
+                {
+                  "system": "http://hl7.org/fhir/sid/icd-10-cm",
+                  "code": "I10"
+                }
+              ]
+            }
+          }
+        ],
+        "item": [
+          {
+            "sequence": 1,
+            "productOrService": {
+              "coding": [
+                {
+                  "system": "http://www.ama-assn.org/go/cpt",
+                  "code": "99213"
+                }
+              ]
+            },
+            "detail": [
+              {
+                "sequence": 1,
+                "extension": [
+                  {
+                    "url": "http://example.org/fhir/StructureDefinition/priority",
+                    "valueString": "HIGH"
+                  }
+                ],
+                "subDetail": [
+                  {
+                    "sequence": 1,
+                    "quantity": {
+                      "value": 2
+                    },
+                    "unitPrice": {
+                      "value": 145.25
+                    },
+                    "extension": [
+                      {
+                        "url": "http://example.org/fhir/StructureDefinition/line-note",
+                        "valueString": "Sample test line item"
+                      }
+                    ]
+                  },
+                  {
+                    "sequence": 2,
+                    "quantity": {
+                      "value": 1
+                    },
+                    "unitPrice": {
+                      "value": 89.75
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "sequence": 2,
+            "productOrService": {
+              "coding": [
+                {
+                  "system": "http://www.cms.gov/Medicare/Coding/HCPCSReleaseCodeSets",
+                  "code": "G0439"
+                }
+              ]
+            },
+            "detail": [
+              {
+                "sequence": 1,
+                "subDetail": [
+                  {
+                    "sequence": 1,
+                    "quantity": {
+                      "value": 1
+                    },
+                    "unitPrice": {
+                      "value": 99.99
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}
